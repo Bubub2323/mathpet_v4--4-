@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Latihan — MathPet</title>
+  <style>
+/* ═══════════════════════════════════════
+   MATHPET — style.css
+   Shared styles untuk semua halaman
+═══════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --purple:      #6900ef;
+  --purple-dark: #4a00aa;
+  --purple-deep: #2e006b;
+  --yellow:      #ffe310;
+  --yellow-dark: #d4bc00;
+  --white:       #ffffff;
+  --bg:          #1a0040;
+  --card-bg:     rgba(105,0,239,0.15);
+  --border:      rgba(105,0,239,0.4);
+  --pale:        rgba(255,255,255,0.6);
+  --green:       #34d399;
+  --red:         #f87171;
+  --orange:      #fb923c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn       { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideUp      { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes bounceIn     { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.1)} 80%{transform:scale(.9)} 100%{transform:scale(1);opacity:1} }
+@keyframes float        { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes wiggle       { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-8deg)} 75%{transform:rotate(8deg)} }
+@keyframes pulse        { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes coinPop      { 0%{transform:scale(0) translateY(0);opacity:1} 100%{transform:scale(1.5) translateY(-60px);opacity:0} }
+@keyframes confettiFall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
+@keyframes twinkle      { 0%,100%{opacity:.2} 50%{opacity:1} }
+@keyframes bounce       { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes fadeOut      { to{opacity:0;transform:translateY(-10px)} }
+
+/* ── PAGE ENTER ── */
+.page-wrap { animation: fadeIn 0.4s ease; }
+
+/* ── STARS ── */
+.stars-bg  { position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0; }
+.star      { position:absolute;background:white;border-radius:50%;animation:twinkle var(--dur,3s) ease-in-out infinite; }
+
+/* ── BUTTONS ── */
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--purple-deep);
+  border: none; border-radius: 50px;
+  padding: 15px 42px;
+  font-family: 'Fredoka One', cursive; font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255,227,16,.45);
+  transition: all .2s;
+}
+.btn-yellow:hover  { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 28px rgba(255,227,16,.55); }
+.btn-yellow:active { transform: translateY(1px); }
+
+.btn-yellow-sm {
+  background: var(--yellow);
+  color: var(--purple-deep);
+  border: none; border-radius: 50px;
+  padding: 10px 28px;
+  font-family: 'Fredoka One', cursive; font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255,227,16,.4);
+  transition: all .2s;
+}
+.btn-yellow-sm:hover { transform: translateY(-2px); }
+
+.btn-purple {
+  background: var(--purple);
+  color: var(--white);
+  border: none; border-radius: 14px;
+  padding: 14px; width: 100%;
+  font-family: 'Fredoka One', cursive; font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(105,0,239,.5);
+  transition: all .2s;
+}
+.btn-purple:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(105,0,239,.6); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,.4);
+  border-radius: 50px;
+  padding: 12px 32px;
+  font-family: 'Fredoka One', cursive; font-size: 16px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-outline:hover { background: rgba(255,255,255,.1); }
+
+.btn-back {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%; width: 40px; height: 40px;
+  color: white; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .2s;
+}
+.btn-back:hover { background: rgba(105,0,239,.35); }
+
+/* ── CARD ── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 24px;
+}
+
+/* ── INPUT ── */
+.inp-group { margin-bottom: 14px; }
+.inp-group label {
+  display: block; color: var(--pale);
+  font-size: 11px; font-weight: 800;
+  margin-bottom: 7px; letter-spacing: .6px; text-transform: uppercase;
+}
+.inp-group input {
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  border: 2px solid rgba(105,0,239,.35);
+  border-radius: 14px; padding: 13px 16px;
+  color: white;
+  font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 600;
+  outline: none; transition: all .2s;
+}
+.inp-group input::placeholder { color: rgba(255,255,255,.28); }
+.inp-group input:focus {
+  border-color: var(--yellow);
+  background: rgba(255,227,16,.08);
+  box-shadow: 0 0 0 4px rgba(255,227,16,.12);
+}
+
+/* ── PAGE HEADER ── */
+.page-hd {
+  display: flex; align-items: center; gap: 11px;
+  margin-bottom: 20px;
+}
+.page-hd h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px; color: white;
+}
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px; color: white;
+  margin-bottom: 11px;
+  display: flex; align-items: center; gap: 7px;
+}
+
+/* ── LOGO BAR ── */
+.logo-bar {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 16px 20px 8px;
+  position: relative; z-index: 1;
+}
+.logo-bar img {
+  height: 48px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+.logo-bar .divider-dot {
+  width: 6px; height: 6px;
+  background: rgba(255,227,16,.5);
+  border-radius: 50%;
+}
+
+/* ── NAV BAR (bottom) ── */
+.nav-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(26,0,64,.92);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(105,0,239,.35);
+  display: flex; justify-content: space-around;
+  padding: 10px 0 14px;
+  z-index: 50;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; padding: 4px 14px;
+  border-radius: 12px; transition: all .2s;
+  border: none; background: transparent; color: var(--pale);
+  font-family: 'Nunito', sans-serif;
+}
+.nav-item:hover       { color: var(--yellow); }
+.nav-item.active      { color: var(--yellow); }
+.nav-item .nav-icon   { font-size: 22px; }
+.nav-item .nav-label  { font-size: 10px; font-weight: 700; }
+
+/* ── COINS PILL ── */
+.coins-pill {
+  background: rgba(255,227,16,.12);
+  border: 1px solid rgba(255,227,16,.4);
+  border-radius: 50px; padding: 7px 14px;
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'Fredoka One', cursive; font-size: 17px; color: var(--yellow);
+}
+
+/* ── POPUP ── */
+.pop-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.pop-overlay.show { display: flex; }
+.pop-card {
+  background: linear-gradient(135deg,#2e006b,#1a0040);
+  border: 1px solid rgba(105,0,239,.5);
+  border-radius: 28px; padding: 34px 26px;
+  text-align: center; max-width: 320px; width: 100%;
+  box-shadow: 0 32px 80px rgba(0,0,0,.6);
+  animation: bounceIn .5s ease;
+  position: relative; overflow: hidden;
+}
+.pop-card::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 130px; height: 130px;
+  background: rgba(105,0,239,.2); border-radius: 50%;
+}
+.pop-emoji  { font-size: 68px; display: block; margin-bottom: 12px; }
+.pop-title  { font-family: 'Fredoka One', cursive; font-size: 30px; color: white; margin-bottom: 6px; }
+.pop-sub    { color: var(--pale); font-size: 13px; margin-bottom: 18px; }
+.reward-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,227,16,.12);
+  border: 1px solid rgba(255,227,16,.4);
+  border-radius: 50px; padding: 8px 20px;
+  font-family: 'Fredoka One', cursive; font-size: 17px; color: var(--yellow);
+  margin-bottom: 16px;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; top: 18px; right: 18px;
+  border-radius: 50px; padding: 11px 22px;
+  font-family: 'Fredoka One', cursive; font-size: 14px;
+  z-index: 300;
+  box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  animation: slideUp .3s ease, fadeOut .4s ease 2.2s forwards;
+}
+
+/* ── CONFETTI ── */
+.confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 150; overflow: hidden; }
+.confetti-piece     { position: absolute; animation: confettiFall linear forwards; }
+
+/* ── COIN FLOAT ── */
+.coin-float {
+  position: fixed;
+  font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--yellow);
+  pointer-events: none; animation: coinPop 1s ease-out forwards; z-index: 200;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-thumb { background: rgba(105,0,239,.5); border-radius: 3px; }
+
+/* ── SHOP GRID ── */
+.shop-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-bottom: 20px; }
+.shop-item {
+  background: rgba(105,0,239,.15);
+  border: 2px solid rgba(105,0,239,.2);
+  border-radius: 16px; padding: 12px 7px; text-align: center; transition: all .2s;
+}
+.shop-item.owned { border-color: var(--green); }
+.shop-item:hover { border-color: var(--yellow); }
+.si-icon  { font-size: 36px; display: block; margin-bottom: 4px; }
+.si-name  { font-size: 11px; font-weight: 700; color: white; margin-bottom: 4px; }
+.si-price { display: flex; align-items: center; justify-content: center; gap: 3px; font-family: 'Fredoka One', cursive; font-size: 12px; color: var(--yellow); }
+.btn-buy  { width: 100%; padding: 6px 4px; border: none; border-radius: 9px; font-family: 'Fredoka One', cursive; font-size: 11px; cursor: pointer; margin-top: 5px; transition: all .2s; }
+.can-buy  { background: var(--purple); color: white; }
+.can-buy:hover  { background: var(--purple-dark); }
+.cant-buy { background: rgba(255,255,255,.08); color: rgba(255,255,255,.28); cursor: not-allowed; }
+.owned-btn{ background: rgba(52,211,153,.18); color: var(--green); cursor: default; }
+
+/* ── STATS GRID ── */
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
+.stat-box   { background: rgba(105,0,239,.2); border: 1px solid rgba(105,0,239,.35); border-radius: 14px; padding: 13px 6px; text-align: center; }
+.stat-val   { font-family: 'Fredoka One', cursive; font-size: 26px; color: var(--yellow); }
+.stat-key   { font-size: 10px; color: var(--pale); font-weight: 700; margin-top: 2px; }
+
+/* ── SCHOOL BADGE ── */
+.school-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,227,16,.1);
+  border: 1px solid rgba(255,227,16,.35);
+  border-radius: 12px; padding: 10px 14px;
+  margin-bottom: 20px; font-size: 13px; color: var(--yellow); font-weight: 700;
+}
+.school-badge span { font-size: 18px; }
+
+</style>
+  <style>
+    body {
+      background: linear-gradient(160deg, #1a0040 0%, #0d0020 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 100vh; padding: 24px;
+    }
+    .sum-card {
+      background: rgba(105,0,239,.15);
+      border: 1px solid rgba(105,0,239,.35);
+      border-radius: 28px; padding: 36px 28px;
+      max-width: 360px; width: 100%;
+      text-align: center;
+    }
+    .sum-pet  { font-size: 96px; animation: bounceIn .7s ease; display: block; margin-bottom: 8px; }
+    .evo-text { font-family: 'Fredoka One', cursive; font-size: 20px; color: var(--yellow); margin-bottom: 22px; }
+
+    /* score ring */
+    .score-ring {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 6px solid var(--purple);
+      background: rgba(105,0,239,.2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .score-big  { font-family: 'Fredoka One', cursive; font-size: 32px; color: white; line-height: 1; }
+    .score-sub  { font-size: 12px; color: var(--pale); font-weight: 700; }
+
+    /* stars */
+    .stars-row  { font-size: 28px; margin-bottom: 16px; letter-spacing: 4px; }
+
+    /* reward info */
+    .reward-row {
+      display: flex; gap: 10px; justify-content: center; margin-bottom: 22px;
+    }
+    .reward-chip {
+      background: rgba(255,227,16,.12);
+      border: 1px solid rgba(255,227,16,.4);
+      border-radius: 50px; padding: 8px 18px;
+      font-family: 'Fredoka One', cursive; font-size: 16px; color: var(--yellow);
+    }
+
+    .pet-evolved {
+      background: rgba(52,211,153,.1);
+      border: 1px solid rgba(52,211,153,.4);
+      border-radius: 12px; padding: 10px 14px;
+      font-size: 13px; color: var(--green); font-weight: 700;
+      margin-bottom: 20px; display: none;
+    }
+    .pet-evolved.show { display: block; }
+
+    .btn-group { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="confetti-container" id="confettiBox"></div>
+
+  <div class="sum-card page-wrap">
+    <span class="sum-pet"  id="sumPet">🐱</span>
+    <div  class="evo-text" id="evoText">Kamu luar biasa! 🌟</div>
+
+    <div class="score-ring">
+      <div class="score-big" id="scoreBig">0/10</div>
+      <div class="score-sub">SKOR</div>
+    </div>
+
+    <div class="stars-row" id="starsRow">⭐⭐⭐⭐⭐</div>
+
+    <div class="reward-row">
+      <div class="reward-chip">🪙 +<span id="sumCoins">0</span></div>
+      <div class="reward-chip">⭐ +<span id="sumXP">0</span> XP</div>
+    </div>
+
+    <div class="stat-box" id="petEvolvedNote" style="display:none;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:12px;margin-bottom:18px;">
+      <span style="font-size:18px;">🎉</span>
+      <span id="petEvolvedText" style="font-size:13px;font-weight:700;color:var(--green);"></span>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-yellow" onclick="go('topics.html')">🔄 Latihan Lagi</button>
+      <button class="btn-outline" style="border-color:rgba(105,0,239,.5);color:var(--pale);" onclick="go('dashboard.html')">🏠 Kembali ke Dashboard</button>
+    </div>
+  </div>
+
+  
+  
+
+<script>
+// ═══════════════════════════════════════
+//  MATHPET — shared.js
+//  State, helpers, dan fungsi bersama
+// ═══════════════════════════════════════
+
+// ── SCHOOL ACCOUNTS (demo) ──────────────
+const SCHOOL_ACCOUNTS = [
+  { email: 'demo@sekolah.sch.id',   pass: 'demo1234', name: 'Siswa Demo'    },
+  { email: 'budi@sd-maju.sch.id',   pass: 'budi123',  name: 'Budi Santoso'  },
+  { email: 'siti@sd-maju.sch.id',   pass: 'siti456',  name: 'Siti Rahayu'   },
+  { email: 'ahmad@sd-maju.sch.id',  pass: 'ahmad789', name: 'Ahmad Fauzi'   },
+  { email: 'dewi@sd-maju.sch.id',   pass: 'dewi321',  name: 'Dewi Lestari'  },
+];
+
+// ── SHOP ITEMS ──────────────────────────
+const SHOP_ITEMS = [
+  { id: 'hat',     name: 'Topi Keren',  icon: '🎩', price: 30 },
+  { id: 'glasses', name: 'Kacamata',    icon: '🕶️', price: 25 },
+  { id: 'bow',     name: 'Pita Cantik', icon: '🎀', price: 20 },
+  { id: 'crown',   name: 'Mahkota',     icon: '👑', price: 60 },
+  { id: 'star',    name: 'Bintang',     icon: '⭐', price: 40 },
+  { id: 'flower',  name: 'Bunga',       icon: '🌸', price: 15 },
+];
+
+const COLOR_ITEMS = [
+  { id: 'c_purple', name: 'Ungu Magis', icon: '🟣', price: 50 },
+  { id: 'c_blue',   name: 'Biru Laut',  icon: '🔵', price: 50 },
+  { id: 'c_pink',   name: 'Merah Muda', icon: '🩷', price: 50 },
+];
+
+// ── BADGES ──────────────────────────────
+const BADGES_DEF = [
+  { id: 'first_right', name: 'Jawaban Pertama!',   icon: '🥇', desc: '1 jawaban benar'   },
+  { id: 'ten_right',   name: 'Bintang Matematika', icon: '⭐', desc: '10 jawaban benar'  },
+  { id: 'first_shop',  name: 'Belanja Pertama!',   icon: '🛍️', desc: 'Beli 1 aksesoris'  },
+  { id: 'pet_lover',   name: 'Sayang Hewan',       icon: '💕', desc: 'Pet level 3'        },
+  { id: 'level5',      name: 'Petualang Level 5',  icon: '🏅', desc: 'Level 5'            },
+  { id: 'streak3',     name: 'Hot Streak! 🔥',     icon: '🔥', desc: '3 benar berturut'   },
+];
+
+const PET_STAGES = ['Bayi 🐣', 'Anak 🌱', 'Remaja 🌿', 'Dewasa 🌳', 'Legenda 👑'];
+
+// ── STATE (localStorage) ────────────────
+function getState() {
+  const raw = localStorage.getItem('mathpet_state');
+  if (raw) return JSON.parse(raw);
+  return {
+    user:     { name: 'Siswa', email: '', xp: 0, level: 1, coins: 0 },
+    pet:      { emoji: '🐱', name: 'Kitty', level: 1 },
+    owned:    [],
+    equipped: 'none',
+    badges:   [],
+    onboarded: false,
+    totalRight: 0,
+    streak: 0,
+  };
+}
+
+function saveState(s) {
+  localStorage.setItem('mathpet_state', JSON.stringify(s));
+}
+
+// ── AUTH GUARD ──────────────────────────
+function requireAuth() {
+  const s = getState();
+  if (!s.user.email) {
+    window.location.href = 'login.html';
+    return null;
+  }
+  return s;
+}
+
+// ── NAVIGATE ────────────────────────────
+function go(page) { window.location.href = page; }
+
+// ── TOAST ───────────────────────────────
+function toast(msg, type = 'success') {
+  let t = document.createElement('div');
+  t.className = 'toast';
+  const colors = { success: 'rgba(52,211,153,.95)', warn: 'rgba(251,146,60,.95)', error: 'rgba(248,113,113,.95)' };
+  t.style.background = colors[type] || colors.success;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2700);
+}
+
+// ── CONFETTI ────────────────────────────
+function spawnConfetti() {
+  let box = document.getElementById('confettiBox');
+  if (!box) return;
+  const cols = ['#6900ef','#ffe310','#ffffff','#a855f7','#34d399','#f472b6'];
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `left:${Math.random()*100}%;width:${5+Math.random()*8}px;height:${5+Math.random()*8}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'0'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;`;
+    box.appendChild(p);
+    setTimeout(() => p.remove(), 4000);
+  }
+}
+
+// ── FLOAT COIN ──────────────────────────
+function floatCoin(el) {
+  const rect = el.getBoundingClientRect();
+  const c = document.createElement('div');
+  c.className = 'coin-float';
+  c.textContent = '+🪙';
+  c.style.left = rect.left + rect.width / 2 + 'px';
+  c.style.top  = rect.top + 'px';
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 1100);
+}
+
+// ── STARS BG ────────────────────────────
+function createStars(containerId = 'starsEl') {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 3 + 1;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(s);
+  }
+}
+
+// ── LEVEL CHECK ─────────────────────────
+function checkLevelUp(s) {
+  if (s.user.xp >= s.user.level * 100) {
+    s.user.level++;
+    toast(`🎉 Level Up! Sekarang Level ${s.user.level}!`, 'success');
+    spawnConfetti();
+  }
+}
+
+// ── BADGE CHECK ─────────────────────────
+function checkBadges(s) {
+  const checks = [
+    { id: 'first_right', c: s.totalRight >= 1        },
+    { id: 'ten_right',   c: s.totalRight >= 10       },
+    { id: 'first_shop',  c: s.owned.length >= 1      },
+    { id: 'pet_lover',   c: s.pet.level >= 3         },
+    { id: 'level5',      c: s.user.level >= 5        },
+    { id: 'streak3',     c: s.streak >= 3            },
+  ];
+  checks.forEach(({ id, c }) => {
+    if (c && !s.badges.includes(id)) {
+      s.badges.push(id);
+      const b = BADGES_DEF.find(x => x.id === id);
+      toast(`🏅 Prestasi baru: ${b.icon} ${b.name}!`, 'success');
+    }
+  });
+}
+
+// ── RANDOM INT ──────────────────────────
+function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+// ── PET STAGE LABEL ─────────────────────
+function petStageLabel(level) {
+  return PET_STAGES[Math.min(Math.floor(level / 3), PET_STAGES.length - 1)];
+}
+
+requireAuth();
+
+    const result = JSON.parse(sessionStorage.getItem('quiz_result') || '{"score":0,"total":10}');
+    const { score, total } = result;
+    const s = getState();
+
+    // Display
+    document.getElementById('sumPet').textContent = s.pet.emoji;
+    document.getElementById('scoreBig').textContent = `${score}/${total}`;
+    document.getElementById('sumCoins').textContent = score * 10;
+    document.getElementById('sumXP').textContent    = score * 15;
+
+    // Stars
+    const starCount = score <= 2 ? 1 : score <= 4 ? 2 : score <= 6 ? 3 : score <= 8 ? 4 : 5;
+    document.getElementById('starsRow').textContent = '⭐'.repeat(starCount) + '☆'.repeat(5 - starCount);
+
+    // Evo messages
+    const msgs = [
+      score === 10 ? '🏆 SEMPURNA! Kamu jenius!'  : '',
+      score >= 7   ? `🎉 ${s.pet.name} makin kuat!` : '',
+      score >= 5   ? 'Bagus! Tetap semangat! 📚'    : 'Jangan menyerah, coba lagi! 💪',
+    ].find(m => m !== '');
+    document.getElementById('evoText').textContent = msgs;
+
+    // Pet evolved?
+    const oldLevel = s.pet.level;
+    // (already updated in quiz.html, show note if level changed)
+    if (s.pet.level > oldLevel) {
+      const el = document.getElementById('petEvolvedNote');
+      el.style.display = 'block';
+      document.getElementById('petEvolvedText').textContent = ` ${s.pet.name} naik ke Level ${s.pet.level}!`;
+    }
+
+    if (score >= 7) spawnConfetti();
+</script>
+</body>
+</html>
